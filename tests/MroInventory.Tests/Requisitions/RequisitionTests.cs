@@ -35,4 +35,15 @@ public class RequisitionTests
         Assert.Equal(2.5m, line.Qty);
 
     }
+
+    [Theory]
+    [InlineData(0)]
+    [InlineData(-1)]
+    [InlineData(-100)]
+    public void AddLine_WhenQtyNotPositive_Throws(int qty)
+    {
+        var requisition = new Requisition();
+        var act = () => requisition.AddLine(partId: 1, qty: qty);
+        Assert.Throws<ArgumentOutOfRangeException>(act);
+    }
 }
